@@ -1,0 +1,54 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Listener data
+listener/data/*.mmdb
+listener/*.db
+listener/*.db-shm
+listener/*.db-wal
+
+# Node data, logs, and engine secrets (execution + consensus clients)
+geth-data/
+prysm-data/
+lighthouse-data/
+beacon-data/
+execution-data/
+**/logs/
+*.log
+# Engine JWT secret + node identity — NEVER commit
+jwt.hex
+**/jwt.hex
+*.jwt
+nodekey
+static-nodes.json
+# Downloaded client binaries (fetched via setup scripts, not source)
+prysm/
+geth/
+lighthouse/
+*.exe
+
+# Build artifacts
+client/dist/
+verifier/dist/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+pytest-cache-files-*/
+
+# Run logs (data lives in experiments-log.md companion JSONL)
+data/runs/*.csv
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

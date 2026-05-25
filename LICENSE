@@ -1,0 +1,9 @@
+AGPL-3.0 placeholder — full license text will be added when repo goes public.
+
+Phase 1 status: private repo. License decision per docs/prototype-scope-v1.md §0.4
+and §6.6:
+- AGPL-3.0 chosen over Apache 2.0
+- Rationale: copyleft prevents enterprise wrapper forks (Truepic-style) from
+  closing and outcompeting the open public-good version
+- Phase 2 (when public): replace this file with full AGPL-3.0 text from
+  https://www.gnu.org/licenses/agpl-3.0.txt

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>media-auth — Capture Client (Phase 1)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 640px; margin: 2em auto; padding: 0 1em; line-height: 1.5; }
+    h1 { font-size: 1.5em; margin-bottom: 0.2em; }
+    .subtitle { color: #666; font-size: 0.9em; margin-top: 0; }
+    .section { margin: 1.5em 0; padding: 1em; border: 1px solid #ddd; border-radius: 4px; }
+    .label { font-weight: 600; display: block; margin-bottom: 0.4em; }
+    input[type="file"] { display: block; margin: 0.5em 0; }
+    button { padding: 0.6em 1.2em; font-size: 1em; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .field { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em; word-break: break-all; background: #f5f5f5; padding: 0.4em 0.6em; border-radius: 3px; }
+    .warn { color: #b04; }
+    .ok { color: #060; }
+    #log { white-space: pre-wrap; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em; background: #f5f5f5; padding: 1em; border-radius: 3px; min-height: 4em; }
+  </style>
+</head>
+<body>
+  <h1>media-auth Capture Client</h1>
+  <p class="subtitle">Phase 1 prototype — broadcasts via local geth-sepolia. Not for production use.</p>
+
+  <div class="section">
+    <span class="label">Device Identity</span>
+    <div>Public key: <span class="field" id="pubkey">(not loaded)</span></div>
+    <div>Burner wallet: <span class="field" id="burner-addr">(not loaded)</span></div>
+  </div>
+
+  <div class="section">
+    <span class="label">Capture</span>
+    <input type="file" id="file-input" accept="video/*,image/*" />
+    <button id="capture-btn" disabled>Hash + Sign</button>
+    <div style="margin-top: 0.6em">Content hash: <span class="field" id="content-hash">—</span></div>
+  </div>
+
+  <div class="section">
+    <span class="label">Broadcast</span>
+    <div>Local geth RPC: <span class="field">http://127.0.0.1:8545</span></div>
+    <button id="broadcast-btn" disabled>Broadcast to Sepolia</button>
+    <div style="margin-top: 0.6em">Tx hash: <span class="field" id="tx-hash">—</span></div>
+  </div>
+
+  <div class="section">
+    <span class="label">Log</span>
+    <div id="log">Ready.</div>
+  </div>
+
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>

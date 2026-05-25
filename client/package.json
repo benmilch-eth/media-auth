@@ -1,0 +1,20 @@
+{
+  "name": "media-auth-client",
+  "version": "0.1.0-phase1",
+  "private": true,
+  "description": "Capture client SPA — generates ed25519 device key, hashes file, signs, broadcasts to local geth-sepolia.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:watch": "node build.mjs --watch",
+    "serve": "python -m http.server 8000"
+  },
+  "dependencies": {
+    "@noble/ed25519": "^2.1.0",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}

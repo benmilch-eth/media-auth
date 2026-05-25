@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>media-auth — Verifier (Phase 1)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 720px; margin: 2em auto; padding: 0 1em; line-height: 1.5; }
+    h1 { font-size: 1.5em; margin-bottom: 0.2em; }
+    .subtitle { color: #666; font-size: 0.9em; margin-top: 0; }
+    input[type="text"] { width: 100%; padding: 0.6em; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; box-sizing: border-box; }
+    button { padding: 0.6em 1.2em; font-size: 1em; cursor: pointer; margin-top: 0.5em; }
+    .badge { display: inline-block; padding: 0.3em 0.6em; border-radius: 3px; font-weight: 600; margin-right: 0.5em; font-size: 0.85em; }
+    .badge.ok { background: #e0f0e0; color: #060; }
+    .badge.fail { background: #fde0e0; color: #900; }
+    .badge.unknown { background: #eee; color: #555; }
+    .layer { margin: 1em 0; padding: 1em; border: 1px solid #ddd; border-radius: 4px; }
+    .caveat { background: #fffbe6; border-left: 4px solid #d4a017; padding: 0.8em 1em; margin: 1em 0; font-size: 0.9em; }
+    .field { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85em; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>media-auth Verifier</h1>
+  <p class="subtitle">Phase 1 — paste a tx hash to fetch the listener's report.</p>
+
+  <div>
+    <label for="tx-input"><strong>Sepolia tx hash:</strong></label>
+    <input type="text" id="tx-input" placeholder="0x..." />
+    <button id="verify-btn">Verify</button>
+  </div>
+
+  <div id="report" style="margin-top: 1.5em"></div>
+
+  <div class="caveat" style="margin-top: 2em">
+    <strong>Phase 1 caveats:</strong> This prototype tells you (1) whether a device key signed
+    a content hash, (2) when the chain accepted it, and (3) where the gossip first hops
+    suggest it came from. <em>It does NOT tell you what the content is, whether the content
+    is real, or where it was captured.</em> See <code>threat-model-phase1.md</code>.
+  </div>
+
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>

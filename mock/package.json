@@ -1,0 +1,20 @@
+{
+  "name": "media-auth-mock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hardhat-local development harness for media-auth listener pipeline. Lets us exercise filter.py / verify.py / node.py without a synced geth.",
+  "scripts": {
+    "node": "hardhat node",
+    "broadcast:fake": "node broadcast-fake.mjs",
+    "broadcast:signed": "node broadcast-signed.mjs"
+  },
+  "devDependencies": {
+    "hardhat": "^2.22.0"
+  },
+  "dependencies": {
+    "@noble/ed25519": "^2.1.0",
+    "@noble/hashes": "^1.5.0",
+    "viem": "^2.21.0"
+  }
+}

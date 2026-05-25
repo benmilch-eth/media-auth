@@ -1,0 +1,11 @@
+# Hardhat artifacts
+cache/
+artifacts/
+typechain-types/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Local-only
+.env
