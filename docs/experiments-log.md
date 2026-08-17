@@ -68,3 +68,16 @@ One line per (run, listener) pair:
 *(append entries as Phase 1 progresses)*
 
 - 2026-05-08 — Phase 1 kickoff. Geth Sepolia snap-sync started Friday evening.
+
+
+## 2026-08-17 - Phase 1 result: NEGATIVE (project closed)
+
+**Question:** Is a broadcaster's origin geography recoverable from the location of the first peer(s) that receive the media over the P2P gossip network - does origin location "pass down" to the first receiver?
+
+**Answer: No.** The correlation is absent across all phase combinations tested. Evidence: Correlation_Plots_For_All_Phase_Combinations_v1.pdf (2026-04-22, 53MB, archived in the project Drive folder).
+
+**Consequence:** First-hop gossip geography cannot serve as the location truth oracle this design depended on, so Phase 1 ends the thesis as attempted. The project is closed as a positive disproof - the experiment ran and answered its question.
+
+**Post-closure artifacts (2026-08-16):** a location-commitment layer (salted-Merkle position commitments, bundle v0x02) and a sigma-protocol NIZK box-proof layer (zkloc) were built around the closure being surfaced. They notarize a location claim but cannot establish its truth; reusable only where a truth oracle already exists (hardware attestation, carrier signature, notary). Files pending commit from the workstation.
+
+**Status:** Sepolia node decommissioned; no further work planned. This entry is authoritative over any doc that still describes Phase 1 as blocked or in progress.
